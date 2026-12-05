@@ -1,0 +1,19 @@
+# {{repo_name}} — Code-Verified Dependency & Hand-Rolled Audit
+# Generated deterministically by choices.py (definitive stack decisions live in docs/plan.txt)
+
+{{plan_banner}}
+## 1. Hand-Rolled vs. Dependency Split
+
+{{subsystem_split_table}}
+
+## 2. Pure Hand-Rolled Seams (0 External Deps)
+
+{{pure_hand_rolled}}
+
+## 3. Active Dependencies ({{active_dep_count}} Direct Imports)
+
+{{active_dep_table}}
+
+## 4. Honesty Audit (Nothing Silently Omitted)
+
+{{honesty_audit}}

@@ -1,0 +1,36 @@
+---
+name: nazar-lgao
+description: Use for perceptual, visual, or spatial work (UI, 3D modeling, shaders, materials, motion, audio) or when the user says "nazar lgao" or "nazar check". Skip for pure backend logic and prose.
+---
+
+# Visual Craft
+
+LLMs fail at visual and spatial work in two predictable ways. They regress to a bland average, and they declare "looks great" while grading their own renders by eye. Beat both by anchoring to a concrete reference, locking acceptance targets upfront, and measuring every pass programmatically.
+
+## Principles
+
+1. **Primary Reference, Subject Vernacular & View Screening**: Anchor every UI, 3D asset, shader, or visual artifact to a concrete reference and the subject's own world. Derive palette, form, lighting, material, and typography from the subject's vernacular rather than model defaults (cookie-cutter card grids, stock color clichés, or boilerplate chrome). Where the brief pins an axis, obey it exactly. Where the primary reference sees a surface, it governs alone; never average noisy generated views over it or trust requested angles blindly. Reject generated views with pose drift, extra parts, cropped bounds, or joined shadows. When no reference exists, offload taste to the human or fetch multi-angle references and real dimensions in **Wing It** mode.
+2. **Pre-Registered Contract, Normalized Spec & Swap Test**: Before building, extract hard numbers with `scripts/visual-check.py spec` and draft a compact design spec (4-6 palette tokens, typography or material roles, silhouette or layout concept, and guiding principle). Run a swap test on that plan: ask whether you would produce the exact same plan for an unrelated brief, and revise any generic choice before writing code. Lock numeric acceptance targets upfront (`--contract acceptance.json`) and never lower a target after a failure. Normalize spatial tolerances to subject extent (`1.0` = major dimension), and pad references instead of cropping.
+3. **Spend Boldness Once, Restraint & Meaningful Structure**: Let one focal element carry the memorable moment (a hero silhouette, signature shader beat, or primary centerpiece) and keep everything around it quiet. Structural devices (borders, rules, numbering, labels, dividers, lighting accents) must encode hierarchy, sequence, or function rather than decorate. Reserve unprompted motion for one deliberate beat; use reactive motion only to show what changed. Before handoff, inspect the render and remove one unnecessary ornament.
+4. **Coarse-to-Fine Stiffness & Region Surgery**: Build and fix in strict order: silhouette and layout first, then proportions, then value and lighting, then color and material, then micro-detail. Control detail through coarse-to-fine stiffness instead of blurring targets, because blurring flattens sharp features. Target local defects with masked region passes (`--region`) so fixes leave clean zones untouched. Regions no view sees need new reference angles looking into the gap, not more smoothing.
+5. **Images First, Multi-Metric Side-by-Side**: Never trust raw LLM vision or a single quality score. One metric hides regressions (IoU rises while roughness doubles). After every pass, inspect a labeled diagnostic sheet (`visual-check.py diff --out`) alongside side-by-side metrics. Track silhouette IoU, CIELAB Delta-E, SSIM, normal error, worst 4x4 spatial cells, and roughness ratio (`0.75-1.25` healthy, `>1.3` lumpy, `<0.75` over-smoothed).
+6. **Held-Out Validation & Zero-Regression Loop**: Keep at least one view, angle, or viewport held out from tuning and report it separately. When tuned views improve while the held-out view stalls, stop fitting. Fix the largest measured delta first, re-render, and re-measure. If a pass regresses silhouette, contrast, legibility, roughness, or poly budgets, revert immediately.
+7. **UI Ground-Truth & Silent Quality Floor**: Hit the baseline floor automatically without announcing it: responsive mobile layout, visible keyboard focus, `prefers-reduced-motion`, WCAG contrast, and readable body measure (`<=80ch`). Check live rendered geometry, overflow, contrast, hit targets, broken images, and viewports with `visual-check.py ui`. Treat interface copy as navigation, not decoration: use the user's mental model, keep action verbs consistent (`Publish` -> `Published`), and make error or empty states give direct next steps.
+8. **3D & Shader Ground-Truth Checks**: Check 3D assets with multi-angle clay renders (`visual-check.py mesh --render-sheet`) plus mesh invariants. Enforce real-world meter bounds, triangle budget, watertight manifold edges, positive signed volume, zero degenerate faces, no loose specks, symmetry, and UV coverage. When truth exists, compare normal maps with `diff --normal-map` and measure surface error with `--ref-mesh` Chamfer distance.
+9. **Append-Only Steps, Honesty & Before/After Proof**: Record major passes as append-only steps so fixes never overwrite history. Never claim a fix without a synchronized before/after crop (`visual-check.py sheet --crop`). State plainly what comes from the reference and what the generator invented, such as an unseen back side. Frame 0 of any turntable or timelapse must be a finished thumbnail.
+10. **Human Taste Checkpoints & Artifact Hygiene**: Pause once coarse structure converges or error plateaus across 2-3 passes, showing the labeled contact sheet and delta table so taste decides next steps. Keep diff sheets and scratch renders in a temp folder, and delete transients before handoff unless the user asks to keep them.
+
+## Modes
+
+- **Reference Loop (Default)**: Lock `spec` and acceptance targets, build coarse-to-fine, and run `diff`, `ui`, or `mesh` after each pass. Fix the largest measured delta and never one-shot stop. Pause for a human taste checkpoint once metrics converge or plateau.
+- **Wing It (Autonomous Reference Loop)**: Given a subject without references (like "make a 3D piano"), fetch multi-angle references and real-world dimensions of that exact subject first. Screen references, run `spec`, build coarse-to-fine, and iterate with `diff` / `mesh` / `ui` until metrics converge.
+- **Taste Offload**: For open aesthetic direction, ask for 1-3 references or show 2-3 minimal blockouts before full implementation.
+
+## Skill Resources
+
+- **Programmatic Visual, UI & 3D Inspector** (`scripts/visual-check.py`): Python 3 CLI (`numpy` + `Pillow`, optional `playwright`/`trimesh`) with:
+  - `spec`: palette hex/CIELAB, aspect ratio, luminance distribution, and Sobel edge density.
+  - `diff`: labeled contact sheet (`--out`), YIQ pixelmatch, CIELAB Delta-E, SSIM, PSNR, Sobel edge IoU, roughness ratio, and 4x4 worst cells. Supports `--region` crop, `--normal-map` angular error, and `--contract` gates.
+  - `mesh`: OBJ/STL/trimesh bounds, polycount, degenerate faces, manifold/watertight check, outward winding, loose components, and symmetry. Supports `--ref-mesh` Chamfer distance and zero-dep 4-angle clay renders (`--render-sheet`).
+  - `ui`: Playwright live DOM overflow, WCAG contrast, hit targets, broken images, console errors, and optional reference diff.
+  - `sheet`: labeled side-by-side or before/after contact sheet builder with synchronized `--crop`.

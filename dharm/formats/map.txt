@@ -1,0 +1,18 @@
+# {{repo_name}} — Code-Verified Architecture Map
+# Generated deterministically by repo-map.py ({{engine}}) | {{file_count}} files | {{code_loc}} code LOC + {{noncode_loc}} non-code = {{total_loc}} total lines
+
+{{notes_start}}
+{{notes_body}}
+{{notes_end}}
+
+## 1. Language Composition
+
+{{language_table}}
+
+## 2. Architectural Hubs & Churn Hotspots
+
+{{hubs_and_hotspots}}
+
+## 3. Subsystem Map
+
+{{subsystem_tree}}

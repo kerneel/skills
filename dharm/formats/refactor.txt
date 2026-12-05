@@ -1,0 +1,34 @@
+# {{repo_name}} — Legacy Dependency & Hand-Rolled Audit (Refactor Baseline)
+# Generated deterministically by choices.py refactor (source is read-only)
+
+{{refactor_start}}
+## Migration Route Map (Old -> New)
+
+- **Source (read-only)**: `{{source_path}}`
+
+{{route_table}}
+
+<!-- duty:refactor:json
+{{route_json}}
+duty:refactor:end -->
+{{refactor_end}}
+
+## 1. Hand-Rolled vs. Dependency Split
+
+{{subsystem_split_table}}
+
+## 2. Pure Hand-Rolled Seams (0 External Deps)
+
+{{pure_hand_rolled}}
+
+## 3. Active Dependencies ({{active_dep_count}} Direct Imports)
+
+{{active_dep_table}}
+
+## 4. Honesty Audit (Nothing Silently Omitted)
+
+{{honesty_audit}}
+
+## 5. Legacy Subsystem Tree (Folder-Level Breakdown)
+
+{{legacy_tree}}

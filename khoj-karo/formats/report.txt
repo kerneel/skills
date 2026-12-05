@@ -1,0 +1,35 @@
+# {{campaign_name}} — Research & Optimization Report
+# Generated deterministically by experiment-lab.py | strategy: {{strategy}} | runs: {{total_runs}} ({{counts_summary}})
+
+## 0. Hard Red Lines
+
+{{red_lines}}
+
+## 1. Setup & Reproduction
+
+- **Campaign**: `{{campaign_slug}}`
+- **Eval Command**: `{{eval_cmd}}`
+- **Correctness Checks**: `{{checks_cmd}}`
+- **Keep Threshold**: `{{min_delta}}%`{{max_reg_line}}
+
+## 2. Objectives & Ceiling Progress
+
+{{objectives_table}}
+
+## 3. Pareto Frontier & Kept Champions
+
+{{frontier_table}}
+
+## 4. Key Learnings & Traceable Wins
+
+{{learnings_list}}
+
+## 5. Killed & Subsumed Mechanisms
+
+{{killed_list}}
+
+## 6. Next Queue
+
+<!-- khoj:next:start -->
+{{next_queue}}
+<!-- khoj:next:end -->

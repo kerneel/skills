@@ -1,0 +1,37 @@
+# <Project Name> — Definitive Plan, Locked Stack Choices & Checklist
+
+> Source of truth for stack decisions and implementation progress.
+> Legacy baseline & migration routing (if rewrite): `docs/refactor.txt`
+> Code-verified inventory: `docs/choices.txt` (`choices.py`) and `docs/map.txt` (`repo-map.py`)
+
+---
+
+## <Subsystem or Project Name>
+
+### Locked Stack Decisions
+
+| Component | Accepted Dep/Tool | Hand-Rolled Seam | Target/Budget |
+| :--- | :--- | :--- | :--- |
+| **<Component>** | <Accepted library/runtime> | <What stays hand-rolled> | <Latency / size / complexity budget> |
+
+### Component Rationale
+- **<Component>**:
+  - `#1 Accepted`: <Dep/Tool> (<repo URL>)
+  - `Hand-Rolled`: <Hand-rolled scope>
+  - `#2 Fallback`: <Fallback option>
+  - `Cut`: <Rejected alternatives>
+  - `Why`: <Concrete fit, <6 mo maintenance, and cohesiveness rationale>
+
+### Optional / Add-If-Needed
+- **`<package>`**: Install only when <concrete trigger>.
+
+### Changes from Initial Draft
+- **<Old Pick> -> <New Pick>**: <Why it changed>.
+
+### Intentionally Skipped (Zero Bloat)
+- No <rejected bloat> (<reason>).
+
+### Checklist
+- [ ] <Subsystem / module / file to implement>
+- [~] <In-progress item>
+- [x] <Verified item (real build, test, and doctor.py passed)>
